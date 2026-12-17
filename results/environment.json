@@ -1,0 +1,38 @@
+{
+  "benchmark_date_utc": "2026-12-16",
+  "chip": "Apple M4 Pro",
+  "logical_cpus": 12,
+  "memory_bytes": 25769803776,
+  "macos": "27.2.1",
+  "go": "go version go1.26.12 darwin/arm64",
+  "docker_engine": "29.3.1",
+  "docker_compose": "5.1.1",
+  "docker_memory_bytes": 8216776704,
+  "docker_cpus": 12,
+  "services": {
+    "postgres": {
+      "image": "postgres:17.9-alpine",
+      "digest": "postgres@sha256:c7526c0f6c3f30260a563d7bcf8ad778effac59a44f8ffa86678c35418338609",
+      "platform": "linux/arm64"
+    },
+    "kafka": {
+      "image": "apache/kafka:4.1.1",
+      "digest": "apache/kafka@sha256:0bc1bb2478f45b6cea78864df86acdc11e8df2c5172477819a4d12942cbe5d40",
+      "platform": "linux/arm64"
+    },
+    "connect": {
+      "image": "quay.io/debezium/connect:3.3.2.Final",
+      "digest": "quay.io/debezium/connect@sha256:42cace7bffc3c5c36aefb31ad56ace025a8373a6f701dd5224d04c9a8943f2b5",
+      "platform": "linux/arm64"
+    },
+    "elastic": {
+      "image": "docker.elastic.co/elasticsearch/elasticsearch:9.2.3",
+      "digest": "docker.elastic.co/elasticsearch/elasticsearch@sha256:0768db3277f2e60f57fdefdb225ee0be786b5d682feeb1ff162478b95ae13d4c",
+      "platform": "linux/arm64"
+    }
+  },
+  "run_order": [
+    "catalog"
+  ],
+  "conditions": "One complete, isolated run. Intentional indexer downtime and recovery count toward latency. Earlier attempts interrupted by host sleep were excluded."
+}

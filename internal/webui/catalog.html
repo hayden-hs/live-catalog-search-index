@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalog search</title>
+  <link rel="stylesheet" href="/demo.css">
+  <script src="/demo.js" defer></script>
+</head>
+<body id="catalog">
+  <header>
+    <span class="brand"><svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="2.5" aria-hidden="true" fill="none"><circle cx="13" cy="13" r="9"/><path d="M20 20l9 9M8 11h10M8 15h6"/></svg>CATALOG INDEX</span>
+    <span class="badge" id="connection">Connecting</span>
+  </header>
+  <main>
+    <h1>Catalog search</h1>
+    <p>Find a listing, change the price or stock, and see when it appears in search.</p>
+    <form id="filters" class="toolbar">
+      <label id="qLabel">Title or item number<input id="query" placeholder="Try headphones or 12" type="search" maxlength="120"></label>
+      <label class="short">Max price in USD<input type="number" min="0" step="0.01" max="99999999" id="limit" placeholder="Any"></label>
+      <label class="check"><input id="stock" type="checkbox">In stock only</label><button class="primary">Search</button>
+    </form>
+    <div class="layout">
+      <section>
+        <div class="row"><h2>Listings</h2><small role="status" id="count">Searching…</small></div>
+        <div id="items"></div>
+      </section>
+      <form class="panel" id="editor">
+        <h2>Edit listing</h2>
+        <p id="selection">Select a listing</p>
+        <p class="note" id="version">Search results come from Elasticsearch.</p>
+        <label>Price in USD<input type="number" id="price" min="0" max="99999999" step="0.01" required disabled></label>
+        <label>Units in stock<input type="number" min="0" max="99999999" id="inventory" required disabled></label>
+        <div class="row"><button id="save" disabled class="primary">Save changes</button></div>
+        <p class="alert" role="status" id="message"></p>
+        <p class="note">A save writes to PostgreSQL. This page checks search results until the new version appears.</p>
+      </form>
+    </div>
+  </main>
+  <footer class="meta"><span>Local demo with synthetic listings</span><span>PostgreSQL &nbsp;→&nbsp; Debezium &nbsp;→&nbsp; Kafka &nbsp;→&nbsp; Elasticsearch</span></footer>
+</body>
+</html>

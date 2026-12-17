@@ -1,0 +1,124 @@
+{
+  "catalog": {
+    "plan": {
+      "Name": "r75cfa4513834",
+      "Size": 1000000,
+      "Changes": 1020000,
+      "Rate": 500,
+      "Output": "results/catalog",
+      "Pause": 4000000000
+    },
+    "metrics": {
+      "all_fields_matched": 1000000,
+      "changes": 1020000,
+      "consumer_restarts": 1,
+      "crash_batch_uncommitted": 120,
+      "exit_to_relaunch_ms": 4001.211,
+      "inventory_mismatches": 0,
+      "lag": {
+        "max_ms": 6433.056,
+        "observations": 1020000,
+        "p50_ms": 502.872,
+        "p95_ms": 600.647,
+        "p99_ms": 618.696
+      },
+      "load_seconds": 2039.999035,
+      "pre_exit_lag": {
+        "max_ms": 765.94,
+        "observations": 510060,
+        "p50_ms": 502.142,
+        "p95_ms": 599.471,
+        "p99_ms": 616.035
+      },
+      "price_mismatches": 0,
+      "redeliveries_rejected": 120,
+      "refresh_interval_ms": 200,
+      "relaunch_to_preexisting_backlog_drained_ms": 2255.206,
+      "run": "r75cfa4513834",
+      "snapshot_listings": 1000000,
+      "stale_replays_rejected": 1000,
+      "submitted_per_second": 500.00023651971975,
+      "target_updates_per_second": 500,
+      "through_last_ack_per_second": 499.8590542034226,
+      "total_recovery_ms": 6256.417,
+      "updated_listings": 1000000,
+      "version_mismatches": 0,
+      "while_stopped_lag": {
+        "max_ms": 6052.79,
+        "observations": 2000,
+        "p50_ms": 4051.338,
+        "p95_ms": 5852.855,
+        "p99_ms": 6012.041
+      }
+    },
+    "timing": {
+      "start_us": 1797448113963494,
+      "last_commit_us": 1797450153962529,
+      "exit_observed_us": 1797449134480885,
+      "relaunch_us": 1797449138482096,
+      "old_pid": 81941,
+      "new_pid": 85556,
+      "stale_sent": 1000
+    },
+    "kafka_check": {
+      "by_partition": {
+        "0": {
+          "snapshots": 166955,
+          "updates": 170199,
+          "identical_stale_replays": 182
+        },
+        "1": {
+          "snapshots": 166863,
+          "updates": 170166,
+          "identical_stale_replays": 164
+        },
+        "2": {
+          "snapshots": 166585,
+          "updates": 169933,
+          "identical_stale_replays": 178
+        },
+        "3": {
+          "snapshots": 166200,
+          "updates": 169567,
+          "identical_stale_replays": 164
+        },
+        "4": {
+          "snapshots": 166767,
+          "updates": 170134,
+          "identical_stale_replays": 151
+        },
+        "5": {
+          "snapshots": 166630,
+          "updates": 170001,
+          "identical_stale_replays": 161
+        }
+      },
+      "end_offsets": [
+        337336,
+        337193,
+        336696,
+        335931,
+        337052,
+        336792
+      ],
+      "run": "r75cfa4513834",
+      "topic": "cat_r75cfa4513834.cat_r75cfa4513834.items",
+      "total": {
+        "snapshots": 1000000,
+        "updates": 1020000,
+        "identical_stale_replays": 1000
+      }
+    },
+    "audit": {
+      "listings": 1000000,
+      "changes": 1020000,
+      "submitted_per_second": 500.00024,
+      "p95_ms": 600.647,
+      "max_commit_gap_ms": 131.832,
+      "changes_while_stopped": 2000,
+      "recovery_ms": 6256.417,
+      "stale_rejected": 1000,
+      "redeliveries_rejected": 120
+    }
+  }
+}

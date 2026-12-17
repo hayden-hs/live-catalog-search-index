@@ -1,0 +1,90 @@
+name: live-catalog-search-index
+services:
+  postgres:
+    image: postgres:17.9-alpine
+    environment:
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+      POSTGRES_DB: recovery
+    secrets: [db_password]
+    command: [postgres, -c, wal_level=logical, -c, track_commit_timestamp=on, -c, max_wal_size=2GB, -c, shared_buffers=256MB, -c, max_connections=128]
+    ports: ["127.0.0.1:55443:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab -d recovery -h 127.0.0.1"]
+      interval: 3s
+      retries: 30
+      timeout: 3s
+    volumes: [pgdata:/var/lib/postgresql/data]
+  kafka:
+    image: apache/kafka:4.1.1
+    ports: ["127.0.0.1:59093:9092"]
+    environment:
+      CLUSTER_ID: OkUlRcD8gEEt3mwgtTHuyA
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_LISTENERS: INTERNAL://:29092,HOST://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:29092,HOST://127.0.0.1:59093
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,HOST:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_GROUP_MIN_SESSION_TIMEOUT_MS: 4000
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_LOG_RETENTION_HOURS: 48
+      KAFKA_HEAP_OPTS: "-Xms384m -Xmx640m"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/9092'"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+    volumes: [kafkadata:/var/lib/kafka/data]
+  connect:
+    image: quay.io/debezium/connect:3.3.2.Final
+    depends_on:
+      kafka: {condition: service_healthy}
+      postgres: {condition: service_healthy}
+    ports: ["127.0.0.1:58093:8083"]
+    environment:
+      BOOTSTRAP_SERVERS: kafka:29092
+      GROUP_ID: catalog
+      CONFIG_STORAGE_TOPIC: catalog-connect-config
+      OFFSET_STORAGE_TOPIC: catalog-connect-offsets
+      STATUS_STORAGE_TOPIC: catalog-connect-status
+      CONFIG_STORAGE_REPLICATION_FACTOR: 1
+      OFFSET_STORAGE_REPLICATION_FACTOR: 1
+      STATUS_STORAGE_REPLICATION_FACTOR: 1
+      KEY_CONVERTER: org.apache.kafka.connect.json.JsonConverter
+      VALUE_CONVERTER: org.apache.kafka.connect.json.JsonConverter
+      HEAP_OPTS: "-Xms256m -Xmx768m"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8083/connectors >/dev/null"]
+      interval: 7s
+      timeout: 5s
+      retries: 30
+  elastic:
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.2.3
+    ports: ["127.0.0.1:59203:9200"]
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      xpack.ml.enabled: "false"
+      ingest.geoip.downloader.enabled: "false"
+      ES_JAVA_OPTS: "-Xms1g -Xmx1g"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:9200/_cluster/health >/dev/null"]
+      interval: 6s
+      timeout: 5s
+      retries: 40
+    volumes: [esdata:/usr/share/elasticsearch/data]
+volumes:
+  pgdata: {}
+  kafkadata: {}
+  esdata: {}
+
+secrets:
+  db_password:
+    file: ./.local/postgres-password
